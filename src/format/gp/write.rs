@@ -260,6 +260,8 @@ pub(crate) fn write(doc: &Document) -> String {
                             | Technique::Ghost
                             | Technique::Staccato
                             | Technique::Vibrato => String::new(),
+                            // a beat property, written on the `<Beat>` below
+                            Technique::Grace { .. } => String::new(),
                         };
                         props.push(property);
                     }
@@ -298,13 +300,26 @@ pub(crate) fn write(doc: &Document) -> String {
                     .as_deref()
                     .map(|d| format!("<Dynamic>{}</Dynamic>", esc(d)))
                     .unwrap_or_default();
+                let grace = beat
+                    .notes
+                    .iter()
+                    .flat_map(|n| &n.techniques)
+                    .find_map(|t| match t {
+                        Technique::Grace { on_beat } => Some(*on_beat),
+                        _ => None,
+                    })
+                    .map(|on_beat| {
+                        let when = if on_beat { "OnBeat" } else { "BeforeBeat" };
+                        format!("<GraceNotes>{when}</GraceNotes>")
+                    })
+                    .unwrap_or_default();
                 let nrefs = if note_ids.is_empty() {
                     String::new()
                 } else {
                     format!("<Notes>{}</Notes>", note_ids.join(" "))
                 };
                 beats.push_str(&format!(
-                    "<Beat id=\"{bid}\">{dyn_}<Rhythm ref=\"{r}\"/>{nrefs}"
+                    "<Beat id=\"{bid}\">{dyn_}{grace}<Rhythm ref=\"{r}\"/>{nrefs}"
                 ));
                 if let Some(verses) = beat_lyrics.get(&(bar.id, voice_index, beat_index)) {
                     beats.push_str("<Lyrics>");

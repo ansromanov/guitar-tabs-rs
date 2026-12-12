@@ -178,6 +178,13 @@ pub enum Technique {
         /// Node fret, for artificial and tapped harmonics.
         fret: Option<i32>,
     },
+    /// A grace note: a short ornament before the beat's main note. Guitar Pro marks the whole
+    /// beat; every note of a grace beat carries this.
+    Grace {
+        /// Played on the beat, taking its time from the main note; otherwise just before the
+        /// beat, taking its time from the note before.
+        on_beat: bool,
+    },
 }
 
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
