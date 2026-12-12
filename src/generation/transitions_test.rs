@@ -19,6 +19,7 @@ fn add_empty_drum_track(doc: &mut Document) -> usize {
             solo: false,
             percussion_articulations: Vec::new(),
             generator_metadata: None,
+            capo: 0,
         },
     );
     let first_id = doc.bars.iter().map(|bar| bar.id).max().unwrap_or(0) + 1;

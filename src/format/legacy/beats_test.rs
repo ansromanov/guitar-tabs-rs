@@ -83,3 +83,14 @@ fn a_capo_raises_the_sounding_pitch_but_not_the_tuning() {
     assert_eq!(doc.tracks[0].tuning[0], 40);
     assert_eq!(doc.bars[0].voices[0].beats[0].notes[0].midi, Some(42));
 }
+
+#[test]
+fn a_capo_is_kept_on_the_model_track() {
+    // The pitch already counts the capo; the track must say so too, or a writer would lose it.
+    let mut song = Song::guitar(vec![vec![quarter(6, 0)]]);
+    song.tracks[0].capo = 2;
+    for format in [Format::Gp5v10, Format::Gp4] {
+        let (doc, _) = read_with_report(&write(&song, format)).unwrap();
+        assert_eq!(doc.tracks[0].capo, 2, "{format:?}");
+    }
+}

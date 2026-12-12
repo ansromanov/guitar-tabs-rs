@@ -164,6 +164,7 @@ pub fn generate_drums_from_midi_index(
         mute: false,
         solo: false,
         percussion_articulations: Vec::new(),
+        capo: 0,
         generator_metadata: Some(GeneratorMetadata {
             engine: "tabslib.drums".into(),
             archetype: Some("midi-library".into()),
@@ -259,6 +260,7 @@ fn generate_drums_with_profiles(
         mute: false,
         solo: false,
         percussion_articulations: Vec::new(),
+        capo: 0,
         generator_metadata: Some(GeneratorMetadata {
             engine: "tabslib.drums".into(),
             archetype: Some("seeded".into()),
@@ -446,6 +448,7 @@ pub fn generate_bass_with_groupings(
         mute: false,
         solo: false,
         percussion_articulations: Vec::new(),
+        capo: 0,
         generator_metadata: Some(GeneratorMetadata {
             engine: "tabslib.bass".into(),
             archetype: Some(format!("{:?}", config.strategy)),

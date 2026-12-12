@@ -479,6 +479,7 @@ fn append_solo_track(
             solo: false,
             percussion_articulations: Vec::new(),
             generator_metadata: None,
+            capo: 0,
         },
     );
     let mut bar_ids = bar_id..;

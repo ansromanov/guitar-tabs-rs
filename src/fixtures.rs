@@ -173,6 +173,7 @@ fn guitar(name: &str, tuning: &[i32]) -> Track {
         solo: false,
         percussion_articulations: Vec::new(),
         generator_metadata: None,
+        capo: 0,
     }
 }
 
@@ -432,6 +433,7 @@ pub fn drum_patterns() -> Document {
         solo: false,
         percussion_articulations: Vec::new(),
         generator_metadata: None,
+        capo: 0,
     };
     let n = bars.len();
     assemble("drum patterns", vec![drums], bars, vec![(4, 4); n], vec![])
@@ -500,6 +502,7 @@ pub fn bass_line() -> Document {
         solo: false,
         percussion_articulations: Vec::new(),
         generator_metadata: None,
+        capo: 0,
     };
     let n = bars.len();
     assemble("bass", vec![track], bars, vec![(4, 4); n], vec![])

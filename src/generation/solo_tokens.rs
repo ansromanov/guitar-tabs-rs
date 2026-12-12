@@ -618,6 +618,7 @@ fn append_track(
             solo: false,
             percussion_articulations: Vec::new(),
             generator_metadata: None,
+            capo: 0,
         },
     );
     let mut bar_id = next_id(doc.bars.iter().map(|item| item.id))?;

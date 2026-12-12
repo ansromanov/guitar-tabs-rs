@@ -412,6 +412,7 @@ pub fn read(bytes: &[u8]) -> Result<Document> {
             solo: false,
             percussion_articulations: Vec::new(),
             generator_metadata: None,
+            capo: 0,
         })
         .collect();
     let master_bars = (0..count)

@@ -69,6 +69,7 @@ fn one_bar_document() -> Document {
             solo: false,
             percussion_articulations: Vec::new(),
             generator_metadata: None,
+            capo: 0,
         }],
         master_bars: vec![MasterBar {
             index: 0,

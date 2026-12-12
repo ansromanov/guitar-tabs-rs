@@ -92,3 +92,12 @@ fn a_lyric_edit_on_an_imported_score_rewrites_the_container() {
     assert!(restored.lyric_lines(0).is_empty());
     assert!(restored.lyrics_by_beat(0).is_empty());
 }
+
+#[test]
+fn a_capo_set_after_reading_is_saved_even_when_notes_are_patched_in_place() {
+    let bytes = Gp::write(&crate::fixtures::power_chords()).unwrap();
+    let mut doc = Gp::read(&bytes).unwrap();
+    doc.tracks[0].capo = 4;
+    let saved = Gp::read(&Gp::write(&doc).unwrap()).unwrap();
+    assert_eq!(saved.tracks[0].capo, 4);
+}

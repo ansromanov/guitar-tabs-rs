@@ -276,6 +276,7 @@ pub fn generate_harmony(doc: &mut Document, config: &HarmonyConfig) -> Result<Ge
         solo: false,
         percussion_articulations: Vec::new(),
         generator_metadata: None,
+        capo: 0,
     };
 
     let bar_count = generated_bars.iter().filter(|bar| bar.is_some()).count();

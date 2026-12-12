@@ -489,6 +489,7 @@ pub fn write_riff(spec: &RiffSpec) -> Result<Document, RiffSpecError> {
             solo: false,
             percussion_articulations: Vec::new(),
             generator_metadata: None,
+            capo: 0,
         }],
         master_bars,
         bars,

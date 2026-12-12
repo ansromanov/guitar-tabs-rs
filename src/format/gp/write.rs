@@ -494,6 +494,13 @@ pub(crate) fn patch_source(doc: &Document, source: &str) -> Option<String> {
     {
         return None;
     }
+    // The capo lives outside the notes, so a changed capo needs regeneration.
+    let source_capos = super::parse::parse(source)
+        .ok()
+        .map(|d| d.tracks.iter().map(|t| t.capo).collect::<Vec<_>>());
+    if source_capos != Some(doc.tracks.iter().map(|t| t.capo.max(0)).collect()) {
+        return None;
+    }
     let ids = source
         .match_indices("<Note id=\"")
         .filter_map(|(start, _)| {

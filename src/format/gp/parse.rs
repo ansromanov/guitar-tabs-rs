@@ -364,6 +364,15 @@ pub(crate) fn parse_with_limits(xml: &str, limits: super::dom::XmlLimits) -> Res
             .map(serde_json::from_str)
             .transpose()
             .map_err(|_| Error::Malformed("invalid generator metadata".into()))?;
+        let capo = t
+            .children_named("Staves")
+            .flat_map(|s| s.children_named("Staff"))
+            .find_map(|s| s.property("CapoFret"))
+            .or_else(|| t.property("CapoFret"))
+            .and_then(|p| p.child_text("Fret"))
+            .and_then(|f| f.trim().parse::<i32>().ok())
+            .unwrap_or(0)
+            .max(0);
         doc.tracks.push(Track {
             id: t
                 .attr("id")
@@ -380,6 +389,7 @@ pub(crate) fn parse_with_limits(xml: &str, limits: super::dom::XmlLimits) -> Res
             solo: channel_flag(t, "Solo"),
             percussion_articulations: kit_articulations(t),
             generator_metadata,
+            capo,
         });
         let lines: Vec<_> = t
             .child("Lyrics")

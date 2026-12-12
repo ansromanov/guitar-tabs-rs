@@ -465,6 +465,7 @@ pub fn write_harmonic_riff(
             solo: false,
             percussion_articulations: Vec::new(),
             generator_metadata: None,
+            capo: 0,
         }],
         ..Document::default()
     };

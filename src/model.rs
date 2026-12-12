@@ -288,6 +288,10 @@ pub struct Track {
     pub percussion_articulations: Vec<crate::percussion::PercussionArticulation>,
     /// Generator engine settings that produced this track, when known.
     pub generator_metadata: Option<GeneratorMetadata>,
+    /// Capo fret: 0 for none. Written frets stay relative to the capo, so
+    /// the sounding pitch is the tuning plus this plus the fret.
+    #[serde(default)]
+    pub capo: i32,
 }
 
 /// Stable provenance and settings for a generated track.

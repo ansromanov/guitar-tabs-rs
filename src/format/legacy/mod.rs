@@ -113,6 +113,7 @@ fn assemble(
             solo: track.solo,
             percussion_articulations: Vec::new(),
             generator_metadata: None,
+            capo: track.capo,
         });
     }
     let mut bars: Vec<Vec<Option<Bar>>> = measures

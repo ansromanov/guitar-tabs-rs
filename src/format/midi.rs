@@ -538,6 +538,7 @@ pub fn read(bytes: &[u8]) -> Result<Document> {
             solo: false,
             percussion_articulations: Vec::new(),
             generator_metadata: None,
+            capo: 0,
         }],
         master_bars: (0..bars)
             .map(|i| MasterBar {

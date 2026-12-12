@@ -19,6 +19,7 @@ fn extra_track(name: &str) -> Track {
         solo: false,
         percussion_articulations: Vec::new(),
         generator_metadata: None,
+        capo: 0,
     }
 }
 

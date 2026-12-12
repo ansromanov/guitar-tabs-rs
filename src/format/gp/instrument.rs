@@ -200,6 +200,7 @@ pub(super) fn track_xml(
             .map_or(rest.len(), |e| start + e + 2);
         match &rest[start..end] {
             "{{id}}" => out.push_str(&track.id.to_string()),
+            "{{capo}}" => out.push_str(&track.capo.max(0).to_string()),
             "{{name}}" => out.push_str(name),
             "{{color}}" => out.push_str(&format!("{r} {g} {b}")),
             "{{metadata}}" => out.push_str(metadata),
