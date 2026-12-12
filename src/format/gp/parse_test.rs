@@ -300,3 +300,23 @@ fn gp7_beat_lyrics_keep_empty_verse_slots_and_override_track_text() {
     let reread = parse(&super::super::write::write(&doc)).unwrap();
     assert_eq!(reread.lyrics_by_beat(0), doc.lyrics_by_beat(0));
 }
+
+#[test]
+fn an_unknown_grace_spelling_leaves_the_notes_plain() {
+    let mut doc = crate::fixtures::power_chords();
+    for note in &mut doc.bars[0].voices[0].beats[0].notes {
+        note.techniques
+            .push(crate::model::Technique::Grace { on_beat: true });
+    }
+    let payload = super::super::write::write(&doc).replace(
+        "<GraceNotes>OnBeat</GraceNotes>",
+        "<GraceNotes>Sideways</GraceNotes>",
+    );
+    let back = parse(&payload).expect("parses");
+    for note in &back.bars[0].voices[0].beats[0].notes {
+        assert!(!note
+            .techniques
+            .iter()
+            .any(|t| matches!(t, crate::model::Technique::Grace { .. })));
+    }
+}
