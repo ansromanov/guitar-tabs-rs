@@ -203,7 +203,8 @@ pub fn compile_performance_events(document: &Document) -> Result<CompiledPerform
                                 | Technique::HammerDestination
                                 | Technique::Slide { .. }
                                 | Technique::Bend { .. }
-                                | Technique::Harmonic { .. } => {}
+                                | Technique::Harmonic { .. }
+                                | Technique::Grace { .. } => {}
                             }
                         }
                         if note_velocity == 0 {

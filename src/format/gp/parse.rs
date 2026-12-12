@@ -519,6 +519,11 @@ pub(crate) fn parse_with_limits(xml: &str, limits: super::dom::XmlLimits) -> Res
     let build_beat = |id: i32| -> Option<Beat> {
         let b = beat_els[*beat_ix.get(&id)?];
         let r = b.child("Rhythm")?.attr("ref")?.parse::<u32>().ok()?;
+        let grace = match b.child_text("GraceNotes") {
+            Some("OnBeat") => Some(Technique::Grace { on_beat: true }),
+            Some("BeforeBeat") => Some(Technique::Grace { on_beat: false }),
+            _ => None,
+        };
         Some(Beat {
             id: id as u32,
             rhythm: rhythm_ix
@@ -531,6 +536,12 @@ pub(crate) fn parse_with_limits(xml: &str, limits: super::dom::XmlLimits) -> Res
                 .unwrap_or_default()
                 .into_iter()
                 .filter_map(build_note)
+                .map(|mut note| {
+                    if let Some(grace) = grace {
+                        note.techniques.push(grace);
+                    }
+                    note
+                })
                 .collect(),
             dynamic: b.child_text("Dynamic").map(str::to_string),
         })

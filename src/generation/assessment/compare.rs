@@ -312,6 +312,7 @@ fn technique_name(technique: &Technique) -> &'static str {
         Technique::Slide { .. } => "slide",
         Technique::Bend { .. } => "bend",
         Technique::Harmonic { .. } => "harmonic",
+        Technique::Grace { .. } => "grace",
     }
 }
 

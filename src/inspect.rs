@@ -240,13 +240,26 @@ pub fn beat_positions(
             16
         },
     );
-    let mut onset = Fraction::new(0, 1);
+    let mut next = Fraction::new(0, 1);
     voice
         .beats
         .iter()
         .enumerate()
         .map(|(i, beat)| {
-            let duration = rhythm_duration(beat.rhythm);
+            let onset = next;
+            let grace = beat.notes.iter().any(|n| {
+                n.techniques
+                    .iter()
+                    .any(|t| matches!(t, crate::model::Technique::Grace { .. }))
+            });
+            // A grace beat takes no time from the bar: it is placed a thirty-second before the
+            // beat it decorates, whether it is played before or on that beat.
+            let (onset, duration) = if grace {
+                let length = Fraction::new(1, 32);
+                (onset.minus(length).unwrap_or(Fraction::new(0, 1)), length)
+            } else {
+                (onset, rhythm_duration(beat.rhythm))
+            };
             let quotient = onset.numerator * step.denominator;
             let divisor = onset.denominator * step.numerator;
             let result = BeatPosition {
@@ -256,7 +269,9 @@ pub fn beat_positions(
                 step: (quotient / divisor) as u32,
                 exact: quotient.is_multiple_of(divisor),
             };
-            onset = onset.plus(duration);
+            if !grace {
+                next = next.plus(duration);
+            }
             result
         })
         .collect()
@@ -651,3 +666,7 @@ pub fn parse_tuning(input: &str) -> Option<Vec<i32>> {
         })
         .collect()
 }
+
+#[cfg(test)]
+#[path = "inspect_test.rs"]
+mod tests;

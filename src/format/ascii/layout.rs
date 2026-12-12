@@ -400,7 +400,8 @@ fn connect(bars: &mut [BarLayout], line_count: usize) {
                                 | Technique::Tapped
                                 | Technique::HammerDestination
                                 | Technique::Bend { .. }
-                                | Technique::Harmonic { .. } => {}
+                                | Technique::Harmonic { .. }
+                                | Technique::Grace { .. } => {}
                             }
                         }
                         origin.connector = connector;

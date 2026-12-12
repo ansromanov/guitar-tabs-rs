@@ -265,3 +265,39 @@ fn the_key_survives_a_round_trip() {
     doc.key = None;
     assert_eq!(parse(&write(&doc)).expect("parses").key, None);
 }
+
+#[test]
+fn a_grace_beat_is_written_as_grace_notes_and_read_back_on_its_notes() {
+    use crate::model::Technique;
+    for (on_beat, word) in [(false, "BeforeBeat"), (true, "OnBeat")] {
+        let mut doc = crate::fixtures::power_chords();
+        for note in &mut doc.bars[0].voices[0].beats[0].notes {
+            note.techniques.push(Technique::Grace { on_beat });
+        }
+        let payload = write(&doc);
+        assert!(
+            payload.contains(&format!("<GraceNotes>{word}</GraceNotes>")),
+            "{word} is written on the beat"
+        );
+        assert_eq!(
+            payload.matches("<GraceNotes>").count(),
+            1,
+            "only the grace beat"
+        );
+        let back = parse(&payload).expect("parses");
+        let beat = &back.bars[0].voices[0].beats[0];
+        assert!(!beat.notes.is_empty());
+        for note in &beat.notes {
+            assert!(
+                note.techniques.contains(&Technique::Grace { on_beat }),
+                "{:?}",
+                note.techniques
+            );
+        }
+        let next = &back.bars[0].voices[0].beats[1];
+        assert!(next.notes.iter().all(|n| !n
+            .techniques
+            .iter()
+            .any(|t| matches!(t, Technique::Grace { .. }))));
+    }
+}
